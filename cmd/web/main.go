@@ -9,6 +9,8 @@ import (
 	"os"
 	"snippetbox/internal/models"
 
+	"github.com/go-playground/form"
+
 	_ "github.com/lib/pq"
 )
 
@@ -16,7 +18,9 @@ type application struct {
 	logger *slog.Logger
 	snippets *models.SnippetModel
 	templateCache map[string]*template.Template
+	formDecoder *form.Decoder
 }
+
 
 func main() {
 	addr := flag.String("addr", ":4000", "HTTP network address")
@@ -39,14 +43,24 @@ func main() {
 		os.Exit(1)
 	}
 
+	formDecoder := form.NewDecoder()
+
 	app := &application{
 		logger: logger,
 		snippets: &models.SnippetModel{DB: db},
 		templateCache: templateCache,
+		formDecoder: formDecoder,
 	}
-	logger.Info("Starting server on %s", "port", *addr)
 
-	if err := http.ListenAndServe(*addr, app.routes()); err != nil {
+	srv := http.Server{
+		Addr: *addr,
+		Handler: app.routes(),
+		ErrorLog: slog.NewLogLogger(logger.Handler(), slog.LevelError),
+	}
+
+	logger.Info("Starting server on %s", "port", srv.Addr)
+
+	if err = srv.ListenAndServe(); err != nil{
 		logger.Error(err.Error())
 		os.Exit(1)
 	}

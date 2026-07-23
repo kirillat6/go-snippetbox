@@ -11,6 +11,7 @@ type templateData struct {
 	CurrentYear int
 	Snippet models.Snippet
 	Snippets []models.Snippet
+	Form any
 }
 
 func humanDate(t time.Time) string {
@@ -20,6 +21,7 @@ func humanDate(t time.Time) string {
 var functions = template.FuncMap{
 	"humanDate":humanDate,
 }
+
 
 func newTemplateCache() (map[string]*template.Template, error) {
 	cache := map[string]*template.Template{}

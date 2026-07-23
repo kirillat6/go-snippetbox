@@ -4,14 +4,24 @@
 <form action="/snippet/create" method="POST">
     <div>
         <label for="title">Title:</label>
-        <input type="text" id="title" name="title">
+        {{with .Form.FieldErrors.title}}
+        <label class="error">{{.}}</label>
+        {{end}}
+        <input type="text" id="title" name="title" value="{{.Form.Title}}">
     </div>
     <div>
         <label for="content">Content:</label>
-        <input type="text" id="content" name="content">
+        {{with .Form.FieldErrors.content}}
+        <label class="error">{{.}}</label>
+        {{end}}
+        <textarea id="content" name="content">{{.Form.Content}}</textarea>
     </div>
     <div>
         <label>Delete in:</label>
+        {{with .Form.FieldErrors.expires}}
+        <label class="error">{{.}}</label>
+        {{end}}
+
         <input type="radio" id="year" name="expires" value="365" checked>
         <label for="year">One Year</label>
         <input type="radio" id="week" name="expires" value="7">
