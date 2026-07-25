@@ -2,6 +2,7 @@
 
 {{define "main"}}
 <form action="/snippet/create" method="POST">
+    <input type='hidden' name='csrf_token' value='{{.CSRFToken}}'>
     <div>
         <label for="title">Title:</label>
         {{with .Form.FieldErrors.title}}
@@ -22,11 +23,11 @@
         <label class="error">{{.}}</label>
         {{end}}
 
-        <input type="radio" id="year" name="expires" value="365" checked>
+        <input type="radio" id="year" name="expires" value="365" {{if (eq .Form.Expires 365)}}checked{{end}}>
         <label for="year">One Year</label>
-        <input type="radio" id="week" name="expires" value="7">
+        <input type="radio" id="week" name="expires" value="7" {{if (eq .Form.Expires 7)}}checked{{end}}>
         <label for="week">One Week</label>
-        <input type="radio" id="day" name="expires" value="1">
+        <input type="radio" id="day" name="expires" value="1" {{if (eq .Form.Expires 1)}}checked{{end}}>
         <label for="day">One Day</label>
     </div>
     <div>
